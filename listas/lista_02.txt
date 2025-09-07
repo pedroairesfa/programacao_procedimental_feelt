@@ -1,0 +1,101 @@
+1- 0, 1, 1.
+
+2- Na linha 6, o if irá imprimir a mensagem alegando que o programa é par quando ele é ímpar.
+
+3- Quando a condição 1 é verdadeira e a condição 2 falha.
+
+4- Quando a condição 1 falha e a condição 3 falha em seguida.
+
+5- 
+#include <stdio.h>
+
+int main()
+{
+    int a;
+    printf("Digite um número inteiro:");
+    scanf("%d", &a);
+    if ((a % 2 == 0) && (a < 100))
+    {
+        printf("O numero é par e menor que 100\n");
+    }
+    if ((a % 2 == 0) && (a >= 100))
+    {
+        printf("O numero é par e maior ou igual a 100\n");
+    }
+    if ((a % 2 != 0) && (a < 100))
+    {
+        printf("O numero é impar e menor que 100\n");
+    }
+    if ((a % 2 != 0) && (a > 100))
+    {
+        printf("O numero é impar e maior que 100\n");
+    }
+
+    return 0;
+}
+
+6-
+#include <stdio.h>
+
+int main(void)
+{
+    int numero, indice, somatorio = 0;
+
+    scanf("%d", &numero);
+    for (indice = 1; indice <= numero; indice++)
+    {
+        somatorio = somatorio + indice;
+    }
+    printf("%d", somatorio);
+}
+
+7- O comando do faz com que o programa printe 1 uma vez e depois pare quando checa a condição do while.
+
+8- 
+#include <stdio.h>
+int main(void)
+{
+    int n, a, soma = 0;
+
+    scanf("%d", &n);
+    while (n > 0)
+    {
+        scanf("%d", &a);
+        soma = soma + a;
+        n--;
+    }
+    printf("A soma e %d\n", soma);
+    return 0;
+}
+
+9-
+#include <stdio.h>
+int main(void)
+{
+    int n, aux = 0, pot = 1;
+
+    scanf("%d", &n);
+    printf("%d\n", 1);
+
+    for (aux = 0; aux != n; aux++)
+    {
+        printf("%d\n", 2 * pot);
+        pot = pot * 2;
+    }
+    return 0;
+}
+
+10-
+#include <stdio.h>
+int main(void)
+{
+    int numero, aux, fatorial;
+    scanf("%d", &numero);
+    fatorial = numero;
+    for (aux = numero - 1; aux > 0; aux--)
+    {
+        fatorial = (fatorial * aux);
+    }
+    printf("%d", fatorial);
+    return 0;
+}

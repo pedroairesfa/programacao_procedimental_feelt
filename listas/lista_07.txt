@@ -1,0 +1,82 @@
+1- Um ponteiro é uma variável que armazena o endereço de memória de outra variável. Em outras palavras, um ponteiro é um tipo especial de variável que aponta para outra variável. Precisamos declarar o tipo de um ponteiro para que o compilador saiba o tamanho da memória que deve ser alocada para o ponteiro e para que possa realizar operações aritméticas corretas com o ponteiro. Além disso, o tipo de um ponteiro é importante porque determina o tipo de dados que o ponteiro pode apontar. Por exemplo, um ponteiro para um inteiro só pode apontar para uma variável inteira.
+
+2- 1, 3, 5 e 7
+1. *p //alias de i
+2. &p //endereço do ponteiro
+3. *&p //alias de i
+4. &*p //enderço de i (mesma coisa que &i)
+5. *i //alias de i
+6. &i //endereço de i
+7. *&i //alias de i (aponta para o que está no endereço &i)
+8. &*i //não faz sentido
+
+3- O programa irá printar 13
+
+4- 5, 6, 7 e 8
+
+5- Na linha 3 do código, a expressão '*tmp = *i' não faz sentido e, portanto, o restante do código já não funciona. Para que o código funcionasse corretamente,'tmp' deveria ser iniciada como uma variável inteira e não como um ponteiro.
+
+Correção:
+void swap_corrigido(int *i, int *j) {
+    int tmp = *i;  // Use uma variável regular em vez de um ponteiro
+    *i = *j;
+    *j = tmp;
+}
+
+6-
+# include <stdio.h>
+
+void func1 (int x)
+{
+x = 9 * x;
+}
+
+void func2 (int *v) //v (ponteiro) = &v[0]
+{
+v[0] = 9 * v[0]; //as alteracoes sao realizadas no ponteiro e, portanto, afetam diretamente conteudo do array
+}
+
+int main() 
+{
+
+int x, v[2]; //declaração de variáveis
+
+x = 111;
+func1(x); //Alteracoes nos parametros dentro da funcao nao alteram os valores que foram passados.
+printf("x: %d\n", x); //x: 111
+
+v[0] = 111;
+func2 (v); //estamos passando o endereço do primeiro elemento do array como argumento para uma funcao
+printf("v[0]: %d\n", v[0]); //v[0] = 999
+
+return 0;
+}
+
+7- Inverte o vetor
+10
+9
+8
+7
+6
+5
+4
+3
+2
+1
+
+8- 
+14
+34
+4
+NAO
+NAO
+
+9-
+1: 53 7.112000
+2: 7 53.000000
+
+10-
+*reg.pt1 = -2; //equivalente *(reg.pt1), * tem prioridade menor que .
+
+i1 = -2, *reg.pt1 = -2
+i2 = 100, *reg.pt2 = 100

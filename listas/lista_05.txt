@@ -1,0 +1,403 @@
+1-
+#include <math.h>
+#include <stdio.h>
+
+float distancia(int x1, int y1, int x2, int y2);
+
+int main(void)
+{   
+    int x1, x2, y1, y2;
+    
+    printf("Digite a coordenada x do vetor 1: ");
+    scanf("%d", &x1);
+    printf("Digite a coordenada y do vetor 1: ");
+    scanf("%d", &y1);
+    printf("Digite a coordenada x do vetor 2: ");
+    scanf("%d", &x2);
+    printf("Digite a coordenada y do vetor 2: ");
+    scanf("%d", &y2);
+
+    float valor = distancia(x1, y1, x2, y2);
+    printf("A distancia e %f", valor);
+    return 0;
+}
+
+float distancia(int x1, int y1, int x2, int y2)
+{
+    float res = sqrtf((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
+    return res;
+}
+
+2.0 -
+#include <stdio.h>
+
+int primo(int numero)
+{
+    int resposta = 0;
+
+    for (int i = 2; i <= (numero / 2); i++)
+    {
+        if (numero % i == 0)
+        {
+            resposta = 1;
+            break;
+        }
+    }
+    return resposta;
+}
+
+int main(void)
+{
+    int numero;
+
+    printf("Digite o numero: ");
+    scanf("%d", &numero);
+
+    int resposta = primo(numero);
+
+    if (resposta)
+    {
+        printf("o numero %d nao e primo", numero);
+    }
+    else
+    {
+        printf("o numero %d e primo", numero);
+    }
+
+    return 0;
+}
+
+2.1-
+#include <stdio.h>
+
+int primo(int numero)
+{
+    int resposta = 1;
+
+    for (int i = 1; i <= numero; i++)
+    {
+        for (int divisores = 2; divisores <= (numero / 2); divisores++)
+        {
+            if (i % divisores == 0)
+            {
+                break;
+            }
+            else
+            {   
+                resposta = 0;
+                printf("o numero %d e primo\n", i);
+                break;
+            }
+        }
+    }
+    return resposta;
+}
+
+int main(void)
+{
+    int numero;
+
+    printf("Digite o numero: ");
+    scanf("%d", &numero);
+
+    int resposta = primo(numero);
+    if (resposta)
+    {
+        printf("nao ha numeros primos entre 1 e %d", numero);
+    }
+    
+    return 0;
+}
+
+3-
+#include <stdio.h>
+
+int amigos(int numero1, int numero2)
+{
+    int soma1 = 0, soma2 = 0;
+    for (int divisor = 1; divisor <= (numero1 / 2); divisor++)
+    {
+        if (numero1 % divisor == 0)
+        {
+            soma1 = soma1 + divisor;
+        }
+    }
+    for (int divisor = 1; divisor <= (numero2 / 2); divisor++)
+    {
+        if (numero2 % divisor == 0)
+        {
+            soma2 = soma2 + divisor;
+        }
+    }
+    if ((soma2 == numero1) && (soma1 == numero2))
+    {
+        return 1;
+    }
+    else
+    {
+        return 0;
+    }
+}
+
+int main(void)
+{
+    int numero1, numero2, resposta;
+
+    printf("Entre com o primeiro numero: ");
+    scanf("%d", &numero1);
+    printf("Entre com o segundo numero: ");
+    scanf("%d", &numero2);
+
+    resposta = amigos(numero1, numero2);
+    if (resposta)
+    {
+        printf("os numeros %d e %d sao amigos", numero1, numero2);
+    }
+    else
+    {
+        printf("os numeros %d e %d nao sao amigos", numero1, numero2);
+    }
+    return 0;
+}
+
+4-
+#include <stdio.h>
+
+int invertevetor(int vetor[], int tamanho)
+{
+    int aux;
+    for (int i = 0; i < tamanho / 2; i++)
+    {
+        aux = vetor[i];
+        vetor[i] = vetor[tamanho -1 - i]; // tamanho - 1 pois o
+        vetor[tamanho - 1 -i] = aux;
+    }
+    printf("seu vetor invetido:\n");
+    for (int i = 0; i < tamanho; i++)
+    {
+        printf("%d ", vetor[i]);
+    }
+    
+    return 0;
+}
+
+int main(void)
+{
+    int tamanho, vetor[20];
+
+    printf("Qual tamanho sera utilizado no vetor?\n");
+    scanf("%d", &tamanho);
+
+    printf("Preencha o vetor de %d inteiros:\n", tamanho);
+    for (int i = 0; i < tamanho; i++)
+    {
+        scanf("%d", &vetor[i]);
+    }
+
+    invertevetor(vetor, tamanho);
+
+    return 0;
+}
+
+5-
+#include <stdio.h>
+
+int comparavetores(int vetor1[], int vetor2[], int tamanho1, int tamanho2)
+{
+    int contador = 0;
+
+    for (int i = 0; i < tamanho1; i++)
+    {
+        for (int j = 0; j < tamanho2; j++)
+        {
+            if (vetor1[i] == vetor2[j])
+            {
+                contador = contador + 1;
+                break;
+            }
+        }
+    }
+    if (contador >= tamanho2)
+    {
+        return 0;
+    }
+    else
+    {
+        return 1;
+    }
+}
+
+int main(void)
+{
+    int vetor1[20], vetor2[20], tamanho1, tamanho2, resposta;
+
+    printf("Qual tamanho sera utilizado no vetor 1?\n");
+    scanf("%d", &tamanho1);
+
+    printf("Preencha o vetor 1 de %d inteiros:\n", tamanho1);
+    for (int i = 0; i < tamanho1; i++)
+    {
+        scanf("%d", &vetor1[i]);
+    }
+
+    printf("Quantos numeros serao buscados no vetor 1?\n");
+    scanf("%d", &tamanho2);
+
+    if (tamanho2 > tamanho1)
+    {
+        printf("Um vetor nao pode estar contido em um vetor menor que ele");
+        return 1;
+    }
+
+    printf("Preencha o vetor a ser buscado de %d inteiros:\n", tamanho2);
+    for (int i = 0; i < tamanho2; i++)
+    {
+        scanf("%d", &vetor2[i]);
+    }
+
+    resposta = comparavetores(vetor1, vetor2, tamanho1, tamanho2);
+    if (!resposta)
+    {
+        printf("os valores buscados estao presentes no vetor 1");
+    }
+    else
+    {
+        printf("os valores buscados nao estao presentes no vetor 1");
+    }
+    return 0;
+}
+
+6-
+#include <stdio.h>
+
+float media_aritmetica(float vetor[], int tamanho)
+{
+    float soma = 0, mediaaritmetica;
+
+    for (int i = 0; i < tamanho; i++)
+    {
+        soma = soma + vetor[i];
+    }
+    mediaaritmetica = (soma / tamanho);
+    return mediaaritmetica;
+}
+
+int main(void)
+{
+    int tamanho;
+    float vetor[20], resposta;
+
+    printf("Qual tamanho sera utilizado no vetor?\n");
+    scanf("%d", &tamanho);
+
+    printf("Preencha o vetor de %d numeros:\n", tamanho);
+    for (int i = 0; i < tamanho; i++)
+    {
+        scanf("%f", &vetor[i]);
+    }
+
+    resposta = media_aritmetica(vetor, tamanho);
+    printf("%f", resposta);
+
+    return 0;
+}
+
+7-
+A função recebe um número (n) e printa sua forma binaria.
+
+#include <stdio.h>
+
+conversor_decimal_binario(int numero)
+{
+    if (numero != 0) // quando chega em 0 ele volta uma por uma printando
+    {
+        conversor_decimal_binario(numero / 2); // chama recursivamente
+        printf("%c", '0' + numero % 2);        // caracter '0' vale 48 na tabela ascii, se for + 1 passa a valer 49 que é o codigo da tabela para '1', se for + 0 continua valendo 48 que é '0'
+    }
+    return 0;
+}
+
+int main(void)
+{
+    int numero;
+
+    printf("Entre com um numero decimal para ser convertido para binario\n");
+    scanf("%d", &numero);
+
+    conversor_decimal_binario(numero);
+    return 0;
+}
+
+8-
+#include <stdio.h>
+
+long long int fatorial(int numero)
+{
+    int fat;
+
+    if (numero == 1 || numero == 0)
+    {
+        return 1;
+    }
+    else
+    {
+        fat = numero * fatorial(numero - 1);
+    }
+    return fat;
+}
+
+int main(void)
+{
+    int numero;
+    long long int resposta; //usado para numeros inteiros maiores
+
+    printf("Entre com um numero inteiro:\n");
+    scanf("%d", &numero);
+    printf("Fatorial de %d:\n", numero);
+    resposta = fatorial(numero);
+    printf("%lld", resposta); //printa um long long int
+
+    return 0;
+}
+
+9-
+A versão iterativa geralmente é mais eficiente em termos de operações realizadas, especialmente para números grandes, e tende a usar menos memória, já que não há pilha de chamadas envolvida.
+
+10-
+#include <stdio.h>
+
+double potenciacao(int numero, int expoente)
+{
+    double potencia = numero;
+
+    if (expoente == 1)
+    {
+        return numero;
+    }
+    else
+    {
+        potencia = potencia * potenciacao(numero, expoente - 1);
+    }
+    return potencia;
+}
+
+int main(void)
+{
+    int numero, expoente;
+    double resposta;
+
+    printf("Entre com o numero a ser elevado:\n");
+    scanf("%d", &numero);
+    printf("Entre com o expoente:\n");
+    scanf("%d", &expoente);
+
+    if (expoente == 0)
+    {
+        printf("0");
+        return 0;
+    }
+    resposta = potenciacao(numero, expoente);
+    printf("%.2f", resposta); // printa o double com duas casas decimais
+
+    return 0;
+}

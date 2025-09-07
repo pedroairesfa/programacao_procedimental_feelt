@@ -1,0 +1,75 @@
+1- a = 8
+
+2- Na linha 6, a separação de f e g deveria ser feita por vírgula. Na linha 9, a atribuição de valores deve ser feita a = 10, b = 2;. Na linha 11 falta o operador '&' no comando scanf'.
+
+3-
+#include <stdio.h>
+#include <math.h> 
+
+int main(void)
+{
+  printf("a subtração de 14 em 73 é %d\n", 73-14);
+  return 0;
+}
+
+4- a = -29
+
+5- 2, 2.5, 2.5
+
+6-
+#include <stdio.h>
+#include <math.h> 
+
+int main(void)
+{
+  signed int x, y, z;
+  printf("Insira x, y e z: ");
+  scanf("%d %d %d", &x, &y, &z);
+  printf("a soma é %d\n", x+y+z);
+  printf("a multiplicação é %d\n", x*y*z);
+  return 0;
+}
+
+7-
+#include <stdio.h>
+#include <math.h> 
+
+int main(void)
+{
+  signed int valor = 0;
+
+  printf("Insira o valor: ");
+  scanf("%d", &valor);
+  printf("Valor digitado %d\n", valor);
+
+  printf ("%d ^ 2 = %f\n", valor, pow(valor, 2) );
+  printf ("%d ^ 3 = %f\n", valor, pow(valor, 3) );
+  return 0;
+}
+
+8- a: 7, b: 6, c:6
+
+9- 1, 0, 1
+
+10-
+#include <stdio.h>
+#include <math.h> 
+
+int main(void)
+{
+  signed int x = 0;
+  printf("Insira x: ");
+  scanf("%d", &x);
+
+  signed int y = 0;
+  printf("Insira y: ");
+  scanf("%d", &y);
+
+  y = y + x;
+  x = y - x;
+  y = y - x;
+  printf ("o valor de x é %d \n", x);
+  printf ("o valor de y é %d \n", y);
+  return 0;
+}
+

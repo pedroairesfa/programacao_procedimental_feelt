@@ -1,0 +1,462 @@
+1-
+#include <stdio.h>
+#define tam 10
+
+int main(void)
+{
+    int lista[tam] = {0}, aux, maior = 0, posicao; //tem que colocar a maior posicao como vetor[0], mas como sao numeros inteiros, de boa
+    
+    for (aux = 0; aux < tam; aux ++)
+    {
+        scanf("%d", &lista[aux]);
+        if (lista[aux]>maior)
+        {
+            maior = lista[aux];
+            posicao = aux;
+        }
+    }
+    
+    printf("O maior numero e %d e esta em %d", maior, posicao);
+    return 0;
+}
+
+2-
+#include <stdio.h>
+#define tam 10
+
+int main(void)
+{
+    int aux;
+    float lista[tam] = {0}, media = 0.0;
+
+    for (aux = 0; aux < tam; aux ++)
+    {
+        scanf("%f", &lista[aux]);
+        media = media + lista[aux];
+    }
+    media = media / tam;
+    
+    printf("a media e %f", media);
+    return 0;
+}
+
+3-
+#include <stdio.h>
+#define tam 10
+
+int main(void)
+{
+    int aux1, aux2, lista[tam] = {0}, numero, multiplicador1, multiplicador2, passagem = 1;
+
+    for (aux1 = 0; aux1 < tam; aux1++)
+    {
+        printf("escreva o item %d da lista: ", aux1);
+        scanf("%d", &lista[aux1]);
+    }
+
+    printf("digite o numero que deve ser produto da multiplicacao: ");
+    scanf("%d", &numero);
+
+    for (aux1 = 0; aux1 < tam - 1; aux1++)
+    {
+        for (aux2 = 1; aux2 < tam; aux2++)
+        {
+            if ((lista[aux1] * lista[aux2]) == numero)
+            {
+                multiplicador1 = lista[aux1];
+                multiplicador2 = lista[aux2];
+                passagem = 0;
+                printf("Resultado: %d e %d \n", multiplicador1, multiplicador2);
+            }
+        }
+    }
+    if(passagem) printf("Nao existem multiplicadores de %d", numero);
+    return 0;
+}
+
+4-
+#include <stdio.h>
+#define tam_menor 3
+#define tam_maior 13
+
+int main(void)
+{
+    int lista_menor[tam_menor], lista_maior[tam_maior], aux, aux2, repeticoes = 0, sequencia;
+
+    for (aux = 0; aux < 3; aux++) // monta a lista menor
+    {
+        scanf("%d", &lista_menor[aux]);
+    }
+    for (aux = 0; aux < 13; aux++) // monta a lista maior
+    {
+        scanf("%d", &lista_maior[aux]);
+    }
+
+    for (aux = 0; aux <= (tam_maior - tam_menor); aux++) // aux que vai de 0 até o tam da maior - o tam da menor
+    {
+        sequencia = 1;                           // sequencia comeca true
+        for (aux2 = 0; aux2 < tam_menor; aux2++) // aux2 que vai de 0 até o tam da menor
+        {
+
+            if (lista_maior[aux + aux2] != lista_menor[aux2]) // vai de tres em tres letras da lista maior, comparando com a lista menor
+            {
+                sequencia = 0; // se for diferente, a sequencia é false, vai checar os proximos tres numeros em sequencia
+                break;
+            }
+        }
+
+        if (sequencia) // se ela ainda for true
+        {
+            repeticoes++; // repeticoes vai contando quantas vezes a lista menor ocorre na lista maior
+        }
+    }
+    printf("Repeticoes %d", repeticoes);
+    return 0;
+}
+
+5-
+#include <stdio.h>
+#define tam 50
+
+int main(void)
+{
+    int lista1[tam], lista2[tam], lista3[tam + tam], tamanho1, tamanho2, loop1, loop2, loop3;
+
+    printf("Digite o tamanho da lista 1 : ");
+    scanf("%d", &tamanho1);
+    printf("Digite a lista 1 ordenada: ");
+    for (loop1 = 0; loop1 < tamanho1; loop1++)
+    {
+        scanf("%d", &lista1[loop1]);
+    }
+
+    printf("Digite o tamanho da lista 2 : ");
+    scanf("%d", &tamanho2);
+    printf("Digite a lista 2 ordenada: ");
+    for (loop2 = 0; loop2 < tamanho2; loop2++)
+    {
+        scanf("%d", &lista2[loop2]);
+    }
+
+    loop1 = 0, loop2 = 0, loop3 = 0;
+    while (loop1 < tamanho1 || loop2 < tamanho2)
+    {
+        if (loop1 < tamanho1 && (loop2 >= tamanho2 || lista1[loop1] < lista2[loop2]))
+        {
+            lista3[loop3++] = lista1[loop1++];
+        }
+        else if (loop2 < tamanho2 && (loop1 >= tamanho1 || lista2[loop2] < lista1[loop1]))
+        {
+            lista3[loop3++] = lista2[loop2++];
+        }
+        else // elementos iguais
+        {
+            lista3[loop3++] = lista1[loop1++];
+            loop2++;
+        }
+    }
+
+    printf("Lista mesclada: ");
+    for (int i = 0; i < loop3; i++)
+    {
+        printf("%d ", lista3[i]);
+    }
+    return 0;
+}
+
+6-
+#include <stdio.h>
+#define maxlinhas 100
+#define maxcolunas 100
+
+int main(void)
+{
+    int MATRIX[maxlinhas][maxcolunas], frequencia[maxlinhas * maxcolunas] = {0}, linhasusadas, colunasusadas;
+
+    printf("Digite o numero de linhas: ");
+    scanf("%d", &linhasusadas);
+    printf("Digite o numero de colunas: ");
+    scanf("%d", &colunasusadas);
+
+    printf("Digite os elementos da matriz:\n");
+    for (int looplinha = 0; looplinha < linhasusadas; looplinha++)
+    {
+        for (int loopcoluna = 0; loopcoluna < colunasusadas; loopcoluna++)
+        {
+            scanf("%d", &MATRIX[looplinha][loopcoluna]);
+            frequencia[MATRIX[looplinha][loopcoluna]]++;
+        }
+    }
+
+    int maiorfreq = 0;
+    int indexmaiorfreq = 0;
+
+    for (int loopfrequencia = 0; loopfrequencia < (linhasusadas * colunasusadas); loopfrequencia++)
+    {
+        if (frequencia[loopfrequencia] > maiorfreq)
+        {
+            maiorfreq = frequencia[loopfrequencia];
+            indexmaiorfreq = loopfrequencia;
+        }
+    }
+
+    int menorfreq = 0;
+    int indexmenorfreq = 0;
+
+    // Inicializa menorfreq com a frequência máxima + 1 para garantir que seja substituído pela primeira frequência encontrada
+    menorfreq = maiorfreq + 1;
+
+    for (int loopfrequencia = 0; loopfrequencia < (linhasusadas * colunasusadas); loopfrequencia++)
+    {
+        if (frequencia[loopfrequencia] < menorfreq && frequencia[loopfrequencia] >= 1)
+        {
+            menorfreq = frequencia[loopfrequencia];
+            indexmenorfreq = loopfrequencia;
+        }
+    }
+
+    // Imprime os resultados
+    printf("Elemento com maior frequencia: %d (frequencia: %d)\n", indexmaiorfreq, maiorfreq);
+    printf("Elemento com menor frequencia: %d (frequencia: %d)\n", indexmenorfreq, menorfreq);
+
+    return 0;
+}
+
+
+7-
+#include <stdio.h>
+#define maxlinhas 100
+#define maxcolunas 100
+
+int main(void)
+{
+    int MATRIX[maxlinhas][maxcolunas], frequencia[maxlinhas * maxcolunas] = {0}, linhasusadas, colunasusadas, repeticao = 0;
+
+    printf("Digite o numero de linhas: ");
+    scanf("%d", &linhasusadas);
+    printf("Digite o numero de colunas: ");
+    scanf("%d", &colunasusadas);
+
+    printf("Digite os elementos da matriz:\n"); // vai preenchendo cada linha de uma vez
+    for (int looplinha = 0; looplinha < linhasusadas; looplinha++)
+    {
+        for (int loopcoluna = 0; loopcoluna < colunasusadas; loopcoluna++)
+        {
+            scanf("%d", &MATRIX[looplinha][loopcoluna]);
+            frequencia[MATRIX[looplinha][loopcoluna]]++; // vai na lista frequencia, na posicao do numero escrito para a matriz, e soma + 1
+            if (frequencia[MATRIX[looplinha][loopcoluna]] >= 2)
+            {
+                repeticao = 1;
+                break;
+            }
+        }
+    }
+
+    if (repeticao)
+    {
+        printf("Ha repeticao de valores na matriz.");
+    }
+    else
+    {
+        printf("Nao ha repeticao de valores na matriz.");
+    }
+    return 0;
+}
+
+8-
+#include <stdio.h>
+#define maxlinhas 5
+#define maxcolunas 5
+
+int main(void)
+{
+    int MATRIX[maxlinhas][maxcolunas], TRANSP[maxcolunas][maxlinhas], linhasusadas, colunasusadas;
+
+    printf("Digite o numero de linhas: ");
+    scanf("%d", &linhasusadas);
+    printf("Digite o numero de colunas: ");
+    scanf("%d", &colunasusadas);
+
+    printf("Digite os elementos da matriz:\n"); // vai preenchendo cada linha de uma vez
+    for (int looplinha = 0; looplinha < linhasusadas; looplinha++)
+    {
+        printf("Digite a linha %d: ", looplinha + 1);
+
+        for (int loopcoluna = 0; loopcoluna < colunasusadas; loopcoluna++)
+        {
+            scanf("%d", &MATRIX[looplinha][loopcoluna]);
+            TRANSP[loopcoluna][looplinha] = MATRIX[looplinha][loopcoluna];
+        }
+    }
+
+    printf("Matriz: \n");
+    for (int looplinha = 0; looplinha < linhasusadas; looplinha++)
+    {
+        for (int loopcoluna = 0; loopcoluna < colunasusadas; loopcoluna++)
+        {
+            printf("%d ", MATRIX[looplinha][loopcoluna]);
+            if (loopcoluna == colunasusadas - 1)
+            {
+                printf("\n");
+            }
+        }
+    }
+
+    printf("Transposta: \n");
+    for (int loopcoluna = 0; loopcoluna < colunasusadas; loopcoluna++)
+    {
+        for (int looplinha = 0; looplinha < linhasusadas; looplinha++)
+        {
+            printf("%d ", TRANSP[loopcoluna][looplinha]);
+            if (looplinha == linhasusadas - 1)
+            {
+                printf("\n");
+            }
+        }
+    }
+    return 0;
+}
+
+9-
+#include <stdio.h>
+#define maxlinhas 5
+#define maxcolunas 5
+
+int main(void)
+{
+    int MATRIX[maxlinhas][maxcolunas], linhasusadas, colunasusadas, looplinha, loopcoluna, somalinha, somacoluna, somadiagonal1 = 0, somadiagonal2 = 0;
+    printf("Digite o numero de linhas: ");
+    scanf("%d", &linhasusadas);
+    printf("Digite o numero de colunas: ");
+    scanf("%d", &colunasusadas);
+
+    if (linhasusadas != colunasusadas)
+    {
+        printf("Nao e quadrado magico.\n");
+        return 0;
+    }
+
+    printf("Digite os elementos da matriz:\n"); // vai preenchendo cada linha de uma vez
+    for (looplinha = 0; looplinha < linhasusadas; looplinha++)
+    {
+        printf("Digite a linha %d: ", looplinha + 1);
+
+        for (loopcoluna = 0; loopcoluna < colunasusadas; loopcoluna++)
+        {
+            scanf("%d", &MATRIX[looplinha][loopcoluna]);
+        }
+    }
+
+    for (looplinha = 0; looplinha < linhasusadas; looplinha++)
+    {
+        somalinha = 0;
+        somacoluna = 0;
+        for (loopcoluna = 0; loopcoluna < colunasusadas; loopcoluna++)
+        {
+            somalinha = somalinha + MATRIX[looplinha][loopcoluna];
+            somacoluna = somacoluna + MATRIX[loopcoluna][looplinha];
+
+            if (looplinha == loopcoluna)
+            {
+                somadiagonal1 += MATRIX[looplinha][loopcoluna];
+            }
+            if (loopcoluna == colunasusadas - 1 - looplinha)
+            {
+                somadiagonal2 += MATRIX[looplinha][loopcoluna];
+            }
+        }
+        if (somalinha != somacoluna)
+        {
+            printf("Nao e quadrado magico.\n");
+            return 1;
+        }
+    }
+
+    if (somadiagonal1 != somacoluna || somadiagonal2 != somacoluna)
+    {
+        printf("Nao e quadrado magico.\n");
+        return 1;
+    }
+
+    else
+    {
+        printf("E quadrado magico.");
+    }
+
+    return 0;
+}
+
+10-
+#include <stdio.h>
+#define maxlinhas 5
+#define maxcolunas 5
+
+int main(void)
+{
+    int MATRIX1[maxlinhas][maxcolunas], MATRIX2[maxlinhas][maxcolunas], MATRIX3[maxlinhas][maxcolunas] = {0}, linhas1, colunas1, linhas2, colunas2, looplinha, loopcoluna;
+
+    printf("Digite o numero de linhas da primeira matriz: ");
+    scanf("%d", &linhas1);
+    printf("Digite o numero de colunas da primeira matriz: ");
+    scanf("%d", &colunas1);
+
+    printf("Digite o numero de linhas da segunda matriz: ");
+    scanf("%d", &linhas2);
+    printf("Digite o numero de colunas da segunda matriz: ");
+    scanf("%d", &colunas2);
+
+    if (colunas1 != linhas2)
+    {
+        printf("As matrizes nao podem ser multiplicadas devido as dimensoes incompativeis.\n");
+        return 1;
+    }
+
+    printf("Digite os elementos da primeira matriz:\n"); // vai preenchendo cada linha de uma vez
+    for (looplinha = 0; looplinha < linhas1; looplinha++)
+    {
+        printf("Digite a linha %d: ", looplinha + 1);
+
+        for (loopcoluna = 0; loopcoluna < colunas1; loopcoluna++)
+        {
+            scanf("%d", &MATRIX1[looplinha][loopcoluna]);
+        }
+    }
+
+    printf("Digite os elementos da segunda matriz:\n"); // vai preenchendo cada linha de uma vez
+    for (looplinha = 0; looplinha < linhas2; looplinha++)
+    {
+        printf("Digite a linha %d: ", looplinha + 1);
+
+        for (loopcoluna = 0; loopcoluna < colunas2; loopcoluna++)
+        {
+            scanf("%d", &MATRIX2[looplinha][loopcoluna]);
+        }
+    }
+
+    for (int loop1 = 0; loop1 < linhas1; loop1++)
+    {
+        for (int loop2 = 0; loop2 < colunas2; loop2++)
+        {
+            for (int loop3 = 0; loop3 < colunas1; loop3++)
+            {
+                MATRIX3[loop1][loop2] += MATRIX1[loop1][loop3] * MATRIX2[loop3][loop2];
+            }
+        }
+    }
+
+    printf("Matriz resultado: \n");
+    for (int looplinha = 0; looplinha < linhas1; looplinha++)
+    {
+        for (int loopcoluna = 0; loopcoluna < colunas1; loopcoluna++)
+        {
+            printf("%d ", MATRIX3[looplinha][loopcoluna]);
+            if (loopcoluna == colunas1 - 1)
+            {
+                printf("\n");
+            }
+        }
+    }
+
+    return 0;
+}
+

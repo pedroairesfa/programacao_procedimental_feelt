@@ -1,0 +1,1209 @@
+1-
+#include <stdio.h>
+#include <stdlib.h>
+
+// Definição da estrutura do nó da lista ligada
+typedef struct no
+{
+    int valor;
+    struct no *prox;
+} No;
+
+// Função para inserir um elemento no final da lista ligada
+void inserirNoFinal(No **p, int valor)
+{
+    No *aux, *q;
+
+    q = (No *)malloc(sizeof(No));
+    q->valor = valor;
+    q->prox = NULL;
+
+    if (*p == NULL)
+    {
+        *p = q;
+    }
+    else
+    {
+        aux = *p;
+        while (aux->prox != NULL)
+        {
+            aux = aux->prox;
+        }
+        aux->prox = q;
+    }
+}
+
+// Função para imprimir os elementos da lista ligada
+void imprimirLista(No *q)
+{
+    printf("Elementos da lista:\n");
+    while (q != NULL)
+    {
+        printf("%d ", q->valor);
+        q = q->prox;
+    }
+    printf("\n");
+}
+
+// Função para liberar a memória alocada para a lista ligada
+void liberarLista(No *lista)
+{
+    No *temp;
+    while (lista != NULL)
+    {
+        temp = lista;
+        lista = lista->prox;
+        free(temp);
+    }
+}
+
+int main()
+{
+    No *lista = NULL;
+    int valor;
+
+    // Ler inteiros do teclado e inserir no final da lista ligada
+    printf("Digite inteiros para inserir na lista (digite -1 para encerrar):\n");
+    while (1)
+    {
+        scanf("%d", &valor);
+
+        if (valor == -1)
+        {
+            break;
+        }
+
+        inserirNoFinal(&lista, valor);
+    }
+
+    // Imprimir os elementos da lista ligada
+    imprimirLista(lista);
+
+    // Liberar a memória alocada para a lista ligada
+    liberarLista(lista);
+
+    return 0;
+}
+
+2-
+#include <stdio.h>
+#include <stdlib.h>
+
+// Definição da estrutura do nó da lista ligada
+typedef struct no
+{
+    int valor;
+    struct no *prox;
+} No;
+
+// Função para inserir um elemento no final da lista ligada
+void inserirNoFinal(No **p, int valor)
+{
+    No *aux, *q;
+
+    q = (No *)malloc(sizeof(No));
+    q->valor = valor;
+    q->prox = NULL;
+
+    if (*p == NULL)
+    {
+        *p = q;
+    }
+    else
+    {
+        aux = *p;
+        while (aux->prox != NULL)
+        {
+            aux = aux->prox;
+        }
+        aux->prox = q;
+    }
+}
+
+// Função para contar o número de células em uma lista ligada
+int conta_lista(No *p)
+{
+    int count = 0;
+
+    while (p != NULL)
+    {
+        count++;
+        p = p->prox;
+    }
+
+    return count;
+}
+
+// Função para liberar a memória alocada para a lista ligada
+void liberarLista(No *lista)
+{
+    No *temp;
+    while (lista != NULL)
+    {
+        temp = lista;
+        lista = lista->prox;
+        free(temp);
+    }
+}
+
+int main()
+{
+    No *lista = NULL; // Inicializa a lista como vazia
+    int valor;
+
+    // Ler inteiros do teclado e inserir no final da lista ligada
+    printf("Digite inteiros para inserir na lista (digite -1 para encerrar):\n");
+    while (1)
+    {
+        scanf("%d", &valor);
+
+        if (valor == -1)
+        {
+            break;
+        }
+
+        inserirNoFinal(&lista, valor);
+    }
+
+    // Chamar a função para contar o número de células
+    int numeroCelulas = conta_lista(lista);
+
+    // Imprimir o resultado
+    printf("Numero de celulas na lista: %d\n", numeroCelulas);
+
+    // Liberar a memória alocada para a lista ligada
+    liberarLista(lista);
+
+    return 0;
+}
+
+3-
+#include <stdio.h>
+#include <stdlib.h>
+
+// Definição da estrutura do nó da lista ligada
+typedef struct no
+{
+    int valor;
+    struct no *prox;
+} No;
+
+// Função para inserir um elemento no começo da lista ligada
+void insere_comeco(No **ptrL, int valor)
+{
+    No *novoNo = (No *)malloc(sizeof(No));
+
+    novoNo->valor = valor;
+    novoNo->prox = *ptrL; // O próximo do novo nó é o início da lista
+    *ptrL = novoNo;       // Atualiza o início da lista para o novo nó
+}
+
+// Função para imprimir os elementos da lista ligada
+void imprimirLista(No *lista)
+{
+    printf("Elementos da lista:\n");
+    while (lista != NULL)
+    {
+        printf("%d ", lista->valor);
+        lista = lista->prox;
+    }
+    printf("\n");
+}
+
+// Função para liberar a memória alocada para a lista ligada
+void liberarLista(No *lista)
+{
+    No *temp;
+
+    while (lista != NULL)
+    {
+        temp = lista;
+        lista = lista->prox;
+        free(temp);
+    }
+}
+
+int main()
+{
+    No *lista = NULL; // Inicializa a lista como vazia
+    int valor;
+
+    // Permitir que o usuário entre com os valores até digitar -1
+    printf("Digite os valores a serem incluidos no inicio (digite -1 para encerrar):\n");
+    while (1)
+    {
+        scanf("%d", &valor);
+
+        if (valor == -1)
+        {
+            break;
+        }
+
+        // Inserir o valor no começo da lista ligada
+        insere_comeco(&lista, valor);
+    }
+
+    // Imprimir os elementos da lista ligada
+    imprimirLista(lista);
+
+    // Liberar a memória alocada para a lista ligada
+    liberarLista(lista);
+
+    return 0;
+}
+
+4-
+#include <stdio.h>
+#include <stdlib.h>
+
+// Definição da estrutura do nó da lista ligada
+typedef struct no
+{
+    int valor;
+    struct no *prox;
+
+} No;
+
+// Função para inserir um elemento no final da lista ligada
+void insere_final(No **p, int x)
+{
+    No *novoNo = (No *)malloc(sizeof(No));
+    if (novoNo == NULL)
+    {
+        printf("Erro na alocacao de memoria.\n");
+        exit(EXIT_FAILURE);
+    }
+
+    novoNo->valor = x;
+    novoNo->prox = NULL;
+
+    if (*p == NULL)
+    {
+        // Se a lista estiver vazia, o novo nó é o primeiro da lista
+        *p = novoNo;
+    }
+    else
+    {
+        // Encontrar o último nó da lista
+        No *temp = *p;
+        while (temp->prox != NULL)
+        {
+            temp = temp->prox;
+        }
+
+        // Adicionar o novo nó no final da lista
+        temp->prox = novoNo;
+    }
+}
+
+// Função para imprimir os elementos da lista ligada
+void imprimirLista(No *lista)
+{
+    printf("Elementos da lista:\n");
+    while (lista != NULL)
+    {
+        printf("%d ", lista->valor);
+        lista = lista->prox;
+    }
+    printf("\n");
+}
+
+// Função para buscar um elemento na lista ligada e devolver o endereço do ponteiro
+No *busca_lista(No *lista, int x)
+{
+    while (lista != NULL)
+    {
+        if (lista->valor == x)
+        {
+            return lista; // Retorna o endereço do nó encontrado
+        }
+        lista = lista->prox;
+    }
+
+    return NULL; // Elemento não encontrado, retorna NULL
+}
+
+// Função para liberar a memória alocada para a lista ligada
+void liberarLista(No *lista)
+{
+    while (lista != NULL)
+    {
+        No *temp = lista;
+        lista = lista->prox;
+        free(temp);
+    }
+}
+
+int main()
+{
+    No *lista = NULL; // Inicializa a lista como vazia
+    int valor, elementoBusca;
+
+    // Permitir que o usuário entre com os valores até digitar -1
+    printf("Digite os valores da lista (digite -1 para encerrar):\n");
+    while (1)
+    {
+        scanf("%d", &valor);
+
+        if (valor == -1)
+        {
+            break;
+        }
+
+        // Inserir o valor no final da lista ligada
+        insere_final(&lista, valor);
+    }
+
+    // Imprimir os elementos da lista ligada
+    imprimirLista(lista);
+
+    // Solicitar ao usuário o elemento a ser buscado
+    printf("Digite o elemento a ser buscado na lista: ");
+    scanf("%d", &elementoBusca);
+
+    // Chamar a função para buscar o elemento na lista
+    No *resultadoBusca = busca_lista(lista, elementoBusca);
+
+    if (resultadoBusca == NULL)
+    {
+        printf("Nao foi encontrado");
+        return 0;
+    }
+
+    // Verificar se o elemento foi encontrado e imprimir o resultado
+    if (resultadoBusca != NULL)
+    {
+        printf("Elemento encontrado na lista: %d (Endereco do ponteiro: %p)\n", elementoBusca, resultadoBusca);
+    }
+    else
+    {
+        printf("Elemento nao encontrado na lista.\n");
+    }
+
+    // Liberar a memória alocada para a lista ligada
+    liberarLista(lista);
+
+    return 0;
+}
+
+5-
+#include <stdio.h>
+#include <stdlib.h>
+
+// Definição da estrutura do nó da lista ligada
+typedef struct no
+{
+    int valor;
+    struct no *prox;
+} No;
+
+// Função para inserir um elemento no final da lista ligada
+void insere_final(No **p, int x)
+{
+    No *novoNo = (No *)malloc(sizeof(No));
+    if (novoNo == NULL)
+    {
+        printf("Erro na alocacao de memoria.\n");
+        exit(EXIT_FAILURE);
+    }
+
+    novoNo->valor = x;
+    novoNo->prox = NULL;
+
+    if (*p == NULL)
+    {
+        // Se a lista estiver vazia, o novo nó é o primeiro da lista
+        *p = novoNo;
+    }
+    else
+    {
+        // Encontrar o último nó da lista
+        No *temp = *p;
+        while (temp->prox != NULL)
+        {
+            temp = temp->prox;
+        }
+
+        // Adicionar o novo nó no final da lista
+        temp->prox = novoNo;
+    }
+}
+
+// Função para imprimir os elementos da lista ligada
+void imprimirLista(No *lista)
+{
+    printf("Elementos da lista:\n");
+    while (lista != NULL)
+    {
+        printf("%d ", lista->valor);
+        lista = lista->prox;
+    }
+    printf("\n");
+}
+
+// Função para remover a primeira ocorrência de um elemento da lista ligada
+void remove_lista(No **p, int x)
+{
+    No *temp = *p;
+
+    if (temp == NULL) // se a lista esta vazia
+    {
+        return;
+    }
+
+    if (temp->valor == x) // se encontrou no primeiro elemento
+    {
+        *p = temp->prox;
+        free(temp);
+        return;
+    }
+
+    while (temp->prox != NULL) // terceiro caso
+    {
+        if (temp->prox->valor == x)
+        {
+            break;
+        }
+        temp = temp->prox;
+    }
+    if (temp->prox == NULL) // nao encontrou
+    {
+        return;
+    }
+
+    No *aux = temp->prox;
+    temp->prox = aux->prox;
+    free(aux);
+}
+
+// Função para liberar a memória alocada para a lista ligada
+void liberarLista(No *lista)
+{
+    while (lista != NULL)
+    {
+        No *temp = lista;
+        lista = lista->prox;
+        free(temp);
+    }
+}
+
+int main()
+{
+    No *lista = NULL; // Inicializa a lista como vazia
+    int valor, elementoRemover;
+
+    // Permitir que o usuário entre com os valores até digitar -1
+    printf("Digite os valores da lista (digite -1 para encerrar):\n");
+    while (1)
+    {
+        scanf("%d", &valor);
+
+        if (valor == -1)
+        {
+            break;
+        }
+
+        // Inserir o valor no final da lista ligada
+        insere_final(&lista, valor);
+    }
+
+    // Imprimir os elementos da lista ligada
+    imprimirLista(lista);
+
+    // Solicitar ao usuário o elemento a ser removido
+    printf("Digite o elemento a ser removido da lista: ");
+    scanf("%d", &elementoRemover);
+
+    // Chamar a função para remover o elemento da lista
+    remove_lista(&lista, elementoRemover);
+
+    // Imprimir os elementos da lista ligada após a remoção
+    imprimirLista(lista);
+
+    // Liberar a memória alocada para a lista ligada
+    liberarLista(lista);
+
+    return 0;
+}
+
+6-
+#include <stdio.h>
+#include <stdlib.h>
+
+// Definição da estrutura do nó da lista ligada
+typedef struct no
+{
+    int valor;
+    struct no *prox;
+
+} No;
+
+// Função para inserir um elemento no final da lista ligada
+void insere_final(No **p, int x)
+{
+    No *novoNo = (No *)malloc(sizeof(No));
+    if (novoNo == NULL)
+    {
+        printf("Erro na alocacao de memoria.\n");
+        exit(EXIT_FAILURE);
+    }
+
+    novoNo->valor = x;
+    novoNo->prox = NULL;
+
+    if (*p == NULL)
+    {
+        // Se a lista estiver vazia, o novo nó é o primeiro da lista
+        *p = novoNo;
+    }
+    else
+    {
+        // Encontrar o último nó da lista
+        No *temp = *p;
+        while (temp->prox != NULL)
+        {
+            temp = temp->prox;
+        }
+
+        // Adicionar o novo nó no final da lista
+        temp->prox = novoNo;
+    }
+}
+
+// Função para imprimir os elementos da lista ligada
+void imprimirLista(No *lista)
+{
+    printf("Elementos da lista:\n");
+    while (lista != NULL)
+    {
+        printf("%d ", lista->valor);
+        lista = lista->prox;
+    }
+    printf("\n");
+}
+
+// Função para extrair os números pares de uma lista ligada e criar uma nova lista
+No *extrai_pares(No *p)
+{
+    No *listaPares = NULL;
+
+    while (p != NULL)
+    {
+        if (p->valor % 2 == 0)
+        {
+            // Se o número for par, inserir na nova lista
+            insere_final(&listaPares, p->valor);
+        }
+        p = p->prox;
+    }
+
+    return listaPares;
+}
+
+// Função para liberar a memória alocada para a lista ligada
+void liberarLista(No *lista)
+{
+    while (lista != NULL)
+    {
+        No *temp = lista;
+        lista = lista->prox;
+        free(temp);
+    }
+}
+
+int main()
+{
+    No *listaOriginal = NULL; // Inicializa a lista original como vazia
+    int valor;
+
+    // Permitir que o usuário entre com os valores até digitar -1
+    printf("Digite os valores da lista original (digite -1 para encerrar):\n");
+    while (1)
+    {
+        scanf("%d", &valor);
+
+        if (valor == -1)
+        {
+            break;
+        }
+
+        // Inserir o valor no final da lista ligada original
+        insere_final(&listaOriginal, valor);
+    }
+
+    // Imprimir os elementos da lista ligada original
+    imprimirLista(listaOriginal);
+
+    // Chamar a função para extrair os números pares
+    No *listaPares = extrai_pares(listaOriginal);
+
+    // Imprimir os elementos da nova lista com números pares
+    printf("Lista de numeros pares:\n");
+    imprimirLista(listaPares);
+
+    // Liberar a memória alocada para as listas ligadas
+    liberarLista(listaOriginal);
+    liberarLista(listaPares);
+
+    return 0;
+}
+
+7-
+#include <stdio.h>
+#include <stdlib.h>
+
+// Definição da estrutura do nó da lista ligada
+typedef struct no
+{
+    int valor;
+    struct no *prox;
+} No;
+
+// Função para inserir um elemento no final da lista ligada
+void insere_final(No **p, int x)
+{
+    No *novoNo = (No *)malloc(sizeof(No));
+    if (novoNo == NULL)
+    {
+        printf("Erro na alocacao de memoria.\n");
+        exit(EXIT_FAILURE);
+    }
+
+    novoNo->valor = x;
+    novoNo->prox = NULL;
+
+    if (*p == NULL)
+    {
+        // Se a lista estiver vazia, o novo nó é o primeiro da lista
+        *p = novoNo;
+    }
+    else
+    {
+        // Encontrar o último nó da lista
+        No *temp = *p;
+        while (temp->prox != NULL)
+        {
+            temp = temp->prox;
+        }
+
+        // Adicionar o novo nó no final da lista
+        temp->prox = novoNo;
+    }
+}
+
+// Função para imprimir os elementos da lista ligada
+void imprimirLista(No *lista)
+{
+    printf("Elementos da lista:\n");
+    while (lista != NULL)
+    {
+        printf("%d ", lista->valor);
+        lista = lista->prox;
+    }
+    printf("\n");
+}
+
+// Função para inverter os nós de uma lista ligada
+void inverte_lista(No **p)
+{
+    No *anterior = NULL, *atual = *p, *proximo = NULL;
+
+    while (atual != NULL)
+    {
+        proximo = atual->prox;
+        atual->prox = anterior;
+        anterior = atual;
+        atual = proximo;
+    }
+
+    *p = anterior; // Atualiza o ponteiro para apontar para o novo início da lista
+}
+
+// Função para liberar a memória alocada para a lista ligada
+void liberarLista(No *lista)
+{
+    while (lista != NULL)
+    {
+        No *temp = lista;
+        lista = lista->prox;
+        free(temp);
+    }
+}
+
+int main()
+{
+    No *listaOriginal = NULL; // Inicializa a lista original como vazia
+    int valor;
+
+    // Permitir que o usuário entre com os valores até digitar -1
+    printf("Digite os valores da lista original (digite -1 para encerrar):\n");
+    while (1)
+    {
+        scanf("%d", &valor);
+
+        if (valor == -1)
+        {
+            break;
+        }
+
+        // Inserir o valor no final da lista ligada original
+        insere_final(&listaOriginal, valor);
+    }
+
+    // Imprimir os elementos da lista ligada original
+    printf("Lista original:\n");
+    imprimirLista(listaOriginal);
+
+    // Chamar a função para inverter os nós da lista
+    inverte_lista(&listaOriginal);
+
+    // Imprimir os elementos da lista ligada após a inversão
+    printf("Lista invertida:\n");
+    imprimirLista(listaOriginal);
+
+    // Liberar a memória alocada para a lista ligada
+    liberarLista(listaOriginal);
+
+    return 0;
+}
+
+8-
+#include <stdio.h>
+#include <stdlib.h>
+
+// Definição da estrutura do nó da lista ligada
+typedef struct no
+{
+    int valor;
+    struct no *prox;
+} No;
+
+// Função para inserir um elemento no final da lista ligada
+void insere_final(No **p, int x)
+{
+    No *novoNo = (No *)malloc(sizeof(No));
+    if (novoNo == NULL)
+    {
+        printf("Erro na alocacao de memoria.\n");
+        exit(EXIT_FAILURE);
+    }
+
+    novoNo->valor = x;
+    novoNo->prox = NULL;
+
+    if (*p == NULL)
+    {
+        // Se a lista estiver vazia, o novo nó é o primeiro da lista
+        *p = novoNo;
+    }
+    else
+    {
+        // Encontrar o último nó da lista
+        No *temp = *p;
+        while (temp->prox != NULL)
+        {
+            temp = temp->prox;
+        }
+
+        // Adicionar o novo nó no final da lista
+        temp->prox = novoNo;
+    }
+}
+
+// Função para imprimir os elementos da lista ligada
+void imprimirLista(No *lista)
+{
+    printf("Elementos da lista:\n");
+    while (lista != NULL)
+    {
+        printf("%d ", lista->valor);
+        lista = lista->prox;
+    }
+    printf("\n");
+}
+
+// Função para concatenar duas listas ligadas
+void concatena(No **p, No **q)
+{
+    if (*p == NULL)
+    {
+        // Se a lista L1 estiver vazia, a lista concatenada será a lista L2
+        *p = *q;
+    }
+    else
+    {
+        // Encontrar o último nó da lista L1
+        No *temp = *p;
+        while (temp->prox != NULL)
+        {
+            temp = temp->prox;
+        }
+
+        // Adicionar os nós da lista L2 após a lista L1
+        temp->prox = *q;
+    }
+
+    // A lista L2 agora é vazia, pois foi concatenada com L1
+    *q = NULL;
+}
+
+// Função para liberar a memória alocada para a lista ligada
+void liberarLista(No *lista)
+{
+    while (lista != NULL)
+    {
+        No *temp = lista;
+        lista = lista->prox;
+        free(temp);
+    }
+}
+
+int main()
+{
+    No *lista1 = NULL; // Inicializa a lista L1 como vazia
+    No *lista2 = NULL; // Inicializa a lista L2 como vazia
+    int valor;
+
+    // Permitir que o usuário entre com os valores da lista L1 até digitar -1
+    printf("Digite os valores da lista L1 (digite -1 para encerrar):\n");
+    while (1)
+    {
+        scanf("%d", &valor);
+
+        if (valor == -1)
+        {
+            break;
+        }
+
+        // Inserir o valor no final da lista ligada L1
+        insere_final(&lista1, valor);
+    }
+
+    // Permitir que o usuário entre com os valores da lista L2 até digitar -1
+    printf("Digite os valores da lista L2 (digite -1 para encerrar):\n");
+    while (1)
+    {
+        scanf("%d", &valor);
+
+        if (valor == -1)
+        {
+            break;
+        }
+
+        // Inserir o valor no final da lista ligada L2
+        insere_final(&lista2, valor);
+    }
+
+    // Imprimir os elementos da lista L1
+    printf("Lista L1:\n");
+    imprimirLista(lista1);
+
+    // Imprimir os elementos da lista L2
+    printf("Lista L2:\n");
+    imprimirLista(lista2);
+
+    // Chamar a função para concatenar as listas L1 e L2
+    concatena(&lista1, &lista2);
+
+    // Imprimir os elementos da lista L1 após a concatenação
+    printf("Lista concatenada:\n");
+    imprimirLista(lista1);
+
+    // Liberar a memória alocada para as listas ligadas
+    liberarLista(lista1);
+    liberarLista(lista2);
+
+    return 0;
+}
+
+9-
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct no
+{
+    int valor;
+    struct no *prox;
+} No;
+
+void limparLista(No *head)
+{
+    while (head != NULL)
+    {
+        No *temp = head;
+        head = head->prox;
+        free(temp);
+    }
+}
+
+void insert_end(No **head, int n)
+{
+    No *aux, *q;
+    q = (No *)malloc(sizeof(No));
+    q->valor = n;
+    q->prox = NULL;
+    if (*head == NULL)
+        *head = q;
+    else
+    {
+        aux = *head;
+        while (aux->prox != NULL)
+            aux = aux->prox;
+        aux->prox = q;
+    }
+}
+
+void insere_ordenado(No **p, int x)
+{
+    No *element = (No *)malloc(sizeof(No));
+    element->valor = x;
+    No *prev = NULL;
+    No *next = *p;
+    while (next != NULL && next->valor < x)
+    {
+        prev = next;
+        next = next->prox;
+    }
+    if (prev == NULL)
+    {
+        element->prox = *p;
+        *p = element;
+    }
+    else
+    {
+        prev->prox = element;
+        element->prox = next;
+    }
+}
+
+void printar_lista(No *p, const char *mensagem)
+{
+    printf("%s: ", mensagem);
+    while (p != NULL)
+    {
+        printf("%d ", p->valor);
+        p = p->prox;
+    }
+    printf("\n");
+}
+
+int main()
+{
+    int n = 0, x;
+    No *L1 = NULL;
+
+    printf("Digite os numeros para a lista (-1 para finalizar):\n");
+    while (1)
+    {
+        scanf("%d", &n);
+        if (n != -1)
+            insert_end(&L1, n);
+        else
+            break;
+    }
+
+    printar_lista(L1, "Lista ordenada original");
+
+    printf("Digite o numero a ser inserido na lista de forma ordenada:\n");
+    scanf("%d", &x);
+    insere_ordenado(&L1, x);
+
+    printar_lista(L1, "Lista ordenada com numero inserido");
+
+    limparLista(L1);
+
+    return 0;
+}
+
+10-
+#include <stdio.h>
+#include <stdlib.h>
+
+// Definindo a estrutura do nó da lista
+typedef struct No
+{
+    int valor;
+    struct No *proximo;
+} No;
+
+// Função para inserir um novo nó no final da lista
+No *inserir(No *lista, int valor)
+{
+    No *novoNo = (No *)malloc(sizeof(No));
+    novoNo->valor = valor;
+    novoNo->proximo = NULL;
+
+    if (lista == NULL)
+    {
+        // Se a lista estiver vazia, o novo nó é o primeiro nó
+        return novoNo;
+    }
+    else
+    {
+        // Se a lista não estiver vazia, percorrer até o final e adicionar o novo nó lá
+        No *atual = lista;
+        while (atual->proximo != NULL)
+        {
+            atual = atual->proximo;
+        }
+        atual->proximo = novoNo;
+        return lista;
+    }
+}
+
+// Função para imprimir a lista
+void imprimirLista(No *lista)
+{
+    while (lista != NULL)
+    {
+        printf("%d ", lista->valor);
+        lista = lista->proximo;
+    }
+    printf("\n");
+}
+
+// Função para remover duplicatas da lista
+No *removerDuplicatas(No *lista)
+{
+    No *atual = lista;
+
+    while (atual != NULL && atual->proximo != NULL)
+    {
+        No *iterador = atual;
+
+        while (iterador->proximo != NULL)
+        {
+            if (atual->valor == iterador->proximo->valor)
+            {
+                No *duplicata = iterador->proximo;
+                iterador->proximo = iterador->proximo->proximo;
+                free(duplicata);
+            }
+            else
+            {
+                iterador = iterador->proximo;
+            }
+        }
+
+        atual = atual->proximo;
+    }
+
+    return lista;
+}
+
+// Função para unir duas listas ordenadas removendo duplicatas
+No *uniao(No *p, No *q)
+{
+    No *uniaoLista = NULL;
+
+    // Copiar elementos de p para a lista de união
+    while (p != NULL)
+    {
+        uniaoLista = inserir(uniaoLista, p->valor);
+        p = p->proximo;
+    }
+
+    // Copiar elementos de q para a lista de união, evitando duplicatas
+    while (q != NULL)
+    {
+        // Verificar se o valor já está presente na lista de união
+        No *verificaDuplicata = uniaoLista;
+        int duplicata = 0;
+
+        while (verificaDuplicata != NULL)
+        {
+            if (verificaDuplicata->valor == q->valor)
+            {
+                duplicata = 1;
+                break;
+            }
+
+            verificaDuplicata = verificaDuplicata->proximo;
+        }
+
+        // Se não for uma duplicata, adicionar à lista de união
+        if (!duplicata)
+        {
+            uniaoLista = inserir(uniaoLista, q->valor);
+        }
+
+        q = q->proximo;
+    }
+
+    // Remover duplicatas da lista resultante
+    uniaoLista = removerDuplicatas(uniaoLista);
+
+    return uniaoLista;
+}
+
+int main()
+{
+    // Entrada da Lista 1
+    printf("Digite os elementos da Lista 1, encerrando com -1:\n");
+    int valor;
+    No *lista1 = NULL;
+
+    while (1)
+    {
+        scanf("%d", &valor);
+
+        if (valor == -1)
+        {
+            break;
+        }
+
+        lista1 = inserir(lista1, valor);
+    }
+
+    // Entrada da Lista 2
+    printf("Digite os elementos da Lista 2, encerrando com -1:\n");
+    No *lista2 = NULL;
+
+    while (1)
+    {
+        scanf("%d", &valor);
+
+        if (valor == -1)
+        {
+            break;
+        }
+
+        lista2 = inserir(lista2, valor);
+    }
+
+    printf("\nLista 1: ");
+    imprimirLista(lista1);
+
+    printf("Lista 2: ");
+    imprimirLista(lista2);
+
+    No *resultado = uniao(lista1, lista2);
+
+    printf("Uniao: ");
+    imprimirLista(resultado);
+
+    // Liberar memória alocada para as listas
+    while (lista1 != NULL)
+    {
+        No *temp = lista1;
+        lista1 = lista1->proximo;
+        free(temp);
+    }
+
+    while (lista2 != NULL)
+    {
+        No *temp = lista2;
+        lista2 = lista2->proximo;
+        free(temp);
+    }
+
+    // Liberar memória alocada para a lista resultante
+    while (resultado != NULL)
+    {
+        No *temp = resultado;
+        resultado = resultado->proximo;
+        free(temp);
+    }
+
+    return 0;
+}

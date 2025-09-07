@@ -1,0 +1,640 @@
+1-
+A alocação estática ocorre antes que o programa comece a ser executado, ela reserva espaço na memória para
+variáveis definidas em tempo de compilação. Diferentemente, a alocação dinâmica de memoria acontece em tempo de execução e, portanto  a memória é alocada durante a execução do programa e o tamanho pode ser alterado.
+
+2-
+#include <stdio.h>
+#include <stdlib.h>
+
+// Função para calcular o produto escalar de dois vetores
+int prodesc(int *x, int *y, int n)
+{
+    int produtoEscalar = 0;
+
+    for (int i = 0; i < n; ++i)
+    {
+        produtoEscalar += x[i] * y[i];
+    }
+
+    return produtoEscalar;
+}
+
+int main()
+{
+    int n;
+
+    // Obter o tamanho dos vetores
+    printf("Informe o tamanho dos vetores: ");
+    scanf("%d", &n);
+
+    // Alocação dinâmica de memória para os vetores x e y
+    int *x = (int*)malloc(n * sizeof(int));
+    int *y = (int*)malloc(n * sizeof(int));
+
+    // Preencher o vetor x
+    printf("Informe os elementos do vetor x:\n");
+    for (int i = 0; i < n; ++i)
+    {
+        printf("x[%d]: ", i);
+        scanf("%d", &x[i]);
+    }
+
+    // Preencher o vetor y
+    printf("Informe os elementos do vetor y:\n");
+    for (int i = 0; i < n; ++i)
+    {
+        printf("y[%d]: ", i);
+        scanf("%d", &y[i]);
+    }
+
+    // prodesc o produto escalar
+    int produtoEscalar = prodesc(x, y, n);
+
+    // Exibir o resultado
+    printf("O produto escalar dos vetores x e y é: %d\n", produtoEscalar);
+
+    // Liberar a memória alocada
+    free(x);
+    free(y);
+
+    return 0;
+}
+
+3- Esse programa imprime o fatorial de todos os números inteiros até (n-1).
+
+4-
+#include <stdio.h>
+#include <stdlib.h>
+
+// Função para alocar dinamicamente um vetor do tipo double de dimensão n
+double *alocaVetor(int n)
+{
+    return (double *)malloc(n * sizeof(double));
+}
+
+// Função para ler os elementos de um vetor
+void leVetor(double *vetor, int n)
+{
+    printf("Informe os elementos do vetor:\n");
+    for (int i = 0; i < n; ++i)
+    {
+        printf("V[%d]: ", i);
+        scanf("%lf", &vetor[i]);
+    }
+}
+
+// Função que imprime os elementos de um vetor
+void imprimeVetor(double *vetor, int n)
+{
+    printf("Vetor: [");
+    for (int i = 0; i < n; ++i)
+    {
+        printf("%.2lf", vetor[i]);
+        if (i < n - 1)
+        {
+            printf(", ");
+        }
+    }
+    printf("]\n");
+}
+
+// Função para somar dois vetores
+void somaVetores(double *vetor1, double *vetor2, double *resultado, int n)
+{
+    for (int i = 0; i < n; ++i)
+    {
+        resultado[i] = vetor1[i] + vetor2[i];
+    }
+}
+
+int main()
+{
+    int n;
+
+    // Obter a dimensão dos vetores
+    printf("Informe a dimensao dos vetores (n): ");
+    scanf("%d", &n);
+
+    // Alocar dinamicamente dois vetores de double de dimensão n
+    double *vetor1 = alocaVetor(n);
+    double *vetor2 = alocaVetor(n);
+
+    // Ler os elementos dos vetores
+    leVetor(vetor1, n);
+    leVetor(vetor2, n);
+
+    // Alocar dinamicamente um vetor para armazenar o resultado da soma
+    double *resultado = alocaVetor(n);
+
+    // Somar os vetores
+    somaVetores(vetor1, vetor2, resultado, n);
+
+    // imprime os vetores e o resultado da soma
+    imprimeVetor(vetor1, n);
+    imprimeVetor(vetor2, n);
+    imprimeVetor(resultado, n);
+
+    // Liberar a memória alocada
+    free(vetor1);
+    free(vetor2);
+    free(resultado);
+
+    return 0;
+}
+
+5-
+#include <stdio.h>
+#include <stdlib.h>
+
+int estaNoVetor(int *vetor, int tamanho, int elemento) {
+    for (int i = 0; i < tamanho; ++i) {
+        if (vetor[i] == elemento) {
+            return 1; // Elemento encontrado
+        }
+    }
+    return 0; // Elemento não encontrado
+}
+
+int *uniao(int *v1, int n1, int *v2, int n2, int *tamanhoResultado) {
+    int *resultado = (int*)malloc((n1 + n2) * sizeof(int));
+
+    if (resultado == NULL) {
+        printf("Erro na alocação de memória.\n");
+        exit(EXIT_FAILURE);
+    }
+
+    int idxResultado = 0;
+
+    for (int i = 0; i < n1; ++i) {
+        if (!estaNoVetor(resultado, idxResultado, v1[i])) {
+            resultado[idxResultado++] = v1[i];
+        }
+    }
+
+    for (int i = 0; i < n2; ++i) {
+        if (!estaNoVetor(resultado, idxResultado, v2[i])) {
+            resultado[idxResultado++] = v2[i];
+        }
+    }
+
+    *tamanhoResultado = idxResultado;
+
+    return resultado;
+}
+
+int main() {
+    int n1, n2;
+
+    // Obter o tamanho dos vetores
+    printf("Informe o tamanho do primeiro vetor (n1): ");
+    scanf("%d", &n1);
+
+    printf("Informe o tamanho do segundo vetor (n2): ");
+    scanf("%d", &n2);
+
+    // Alocar dinamicamente os vetores
+    int *v1 = (int*)malloc(n1 * sizeof(int));
+    int *v2 = (int*)malloc(n2 * sizeof(int));
+
+    // Ler os elementos do primeiro vetor
+    printf("Informe os elementos do primeiro vetor:\n");
+    for (int i = 0; i < n1; ++i) {
+        printf("v1[%d]: ", i);
+        scanf("%d", &v1[i]);
+    }
+
+    // Ler os elementos do segundo vetor
+    printf("Informe os elementos do segundo vetor:\n");
+    for (int i = 0; i < n2; ++i) {
+        printf("v2[%d]: ", i);
+        scanf("%d", &v2[i]);
+    }
+
+    int tamanhoResultado;
+    int *resultado = uniao(v1, n1, v2, n2, &tamanhoResultado);
+
+    // Imprimir o resultado da união
+    printf("Uniao: {");
+    for (int i = 0; i < tamanhoResultado; ++i) {
+        printf("%d", resultado[i]);
+        if (i < tamanhoResultado - 1) {
+            printf(", ");
+        }
+    }
+    printf("}\n");
+
+    // Liberar a memória alocada
+    free(v1);
+    free(v2);
+    free(resultado);
+
+    return 0;
+}
+
+6-
+#include <stdio.h>
+#include <stdlib.h>
+
+// Função para verificar se uma matriz é triangular inferior
+int triangular(int **M, int l, int c) {
+    for (int i = 0; i < l; i++) {
+        for (int j = i + 1; j < c; j++) {
+            // Se algum elemento acima da diagonal principal não for zero, não é triangular inferior
+            if (M[i][j] != 0) {
+                return 0;  // Falso
+            }
+        }
+    }
+    return 1;  // Verdadeiro
+}
+
+int main() {
+    int l, c;
+
+    // Obter o número de linhas e colunas da matriz
+    printf("Informe o numero de linhas da matriz: ");
+    scanf("%d", &l);
+
+    printf("Informe o numero de colunas da matriz: ");
+    scanf("%d", &c);
+
+    // Alocar dinamicamente a matriz
+    int **matriz = (int **)malloc(l * sizeof(int*));
+    for (int i = 0; i < l; i++) {
+        matriz[i] = (int *)malloc(c * sizeof(int));
+    }
+
+    // Ler os elementos da matriz
+    printf("Informe os elementos da matriz:\n");
+    for (int i = 0; i < l; ++i) {
+        for (int j = 0; j < c; ++j) {
+            printf("Matriz[%d][%d]: ", i, j);
+            scanf("%d", &matriz[i][j]);
+        }
+    }
+
+    // Verificar se a matriz é triangular inferior
+    if (triangular(matriz, l, c)) {
+        printf("A matriz e triangular inferior.\n");
+    } else {
+        printf("A matriz nao e triangular inferior.\n");
+    }
+
+    // Liberar a memória alocada
+    for (int i = 0; i < l; i++) {
+        free(matriz[i]);
+    }
+    free(matriz);
+
+    return 0;
+}
+
+7-
+#include <stdio.h>
+#include <stdlib.h>
+
+// Função para ler e processar uma matriz, mostrando índices das posições com números pares
+void pares(int **M, int l, int c)
+{
+    int countPares = 0, countImpares = 0;
+
+    printf("Indices das posicoes com numeros pares:\n");
+
+    for (int i = 0; i < l; ++i)
+    {
+        for (int j = 0; j < c; ++j)
+        {
+
+            if (M[i][j] % 2 == 0)
+            {
+                printf("   - Indice da linha: %d, Indice da coluna: %d\n", i, j);
+                printf("M[%d][%d]: %d\n", i, j, M[i][j]);
+                countPares++;
+            }
+            else
+            {
+                countImpares++;
+            }
+        }
+    }
+
+    printf("Numero de posicoes pares: %d\n", countPares);
+    printf("Numero de posicoes impares: %d\n", countImpares);
+}
+
+int main()
+{
+    int l, c;
+
+    // Obter o número de linhas e colunas da matriz
+    printf("Informe o numero de linhas da matriz: ");
+    scanf("%d", &l);
+
+    printf("Informe o numero de colunas da matriz: ");
+    scanf("%d", &c);
+
+    // Alocar dinamicamente a matriz
+    int **matriz = (int **)malloc(l * sizeof(int *));
+    for (int i = 0; i < l; i++)
+    {
+        matriz[i] = (int *)malloc(c * sizeof(int));
+    }
+
+    // Ler os elementos da matriz
+    printf("Informe os elementos da matriz:\n");
+    for (int i = 0; i < l; ++i)
+    {
+        for (int j = 0; j < c; ++j)
+        {
+            printf("Matriz[%d][%d]: ", i, j);
+            scanf("%d", &matriz[i][j]);
+        }
+    }
+
+    // Chamar a função para mostrar os índices das posições com números pares
+    pares(matriz, l, c);
+
+    // Liberar a memória alocada
+    for (int i = 0; i < l; i++)
+    {
+        free(matriz[i]);
+    }
+    free(matriz);
+
+    return 0;
+}
+
+8-
+#include <stdio.h>
+#include <stdlib.h>
+
+// Função para alocar dinamicamente uma matriz l x c
+int **alocarMatriz(int n)
+{
+    int **matriz = (int **)malloc(n * sizeof(int *));
+
+    if (matriz == NULL)
+    {
+        printf("Erro na alocação de memória.\n");
+        exit(EXIT_FAILURE);
+    }
+
+    for (int i = 0; i < n; ++i)
+    {
+        matriz[i] = (int *)malloc(n * sizeof(int));
+
+        if (matriz[i] == NULL)
+        {
+            printf("Erro na alocação de memória.\n");
+            exit(EXIT_FAILURE);
+        }
+    }
+
+    return matriz;
+}
+
+// Função para desalocar dinamicamente uma matriz l x c
+void desalocarMatriz(int **matriz, int l)
+{
+    for (int i = 0; i < l; ++i)
+    {
+        free(matriz[i]);
+    }
+    free(matriz);
+}
+
+// Função para imprimir uma matriz l x c
+void imprimirMatriz(int **matriz, int n)
+{
+    for (int i = 0; i < n; ++i)
+    {
+        for (int j = 0; j < n; ++j)
+        {
+            printf("%d ", matriz[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+// Função para realizar a soma de duas matrizes l x c
+int **somaMatriz(int **A, int **B, int n)
+{
+    int **resultado = alocarMatriz(n);
+
+    for (int i = 0; i < n; ++i)
+    {
+        for (int j = 0; j < n; ++j)
+        {
+            resultado[i][j] = A[i][j] + B[i][j];
+        }
+    }
+
+    return resultado;
+}
+
+int main()
+{
+    int n;
+
+    // Obter o número de linhas e colunas da matriz
+    printf("Informe o numero de linhas e colunas da matriz: ");
+    scanf("%d", &n);
+
+    // Alocar dinamicamente as matrizes A e B
+    int **A = alocarMatriz(n);
+    int **B = alocarMatriz(n);
+
+    // Inicializar as matrizes A e B
+    printf("Informe os elementos da matriz A:\n");
+    for (int i = 0; i < n; ++i)
+    {
+        for (int j = 0; j < n; ++j)
+        {
+            printf("A[%d][%d]: ", i, j);
+            scanf("%d", &A[i][j]);
+        }
+    }
+
+    printf("Informe os elementos da matriz B:\n");
+    for (int i = 0; i < n; ++i)
+    {
+        for (int j = 0; j < n; ++j)
+        {
+            printf("B[%d][%d]: ", i, j);
+            scanf("%d", &B[i][j]);
+        }
+    }
+
+    // Chamar a função para realizar a soma das matrizes
+    int **resultado = somaMatriz(A, B, n);
+
+    // Imprimir as matrizes e o resultado
+    printf("Matriz A:\n");
+    imprimirMatriz(A, n);
+
+    printf("Matriz B:\n");
+    imprimirMatriz(B, n);
+
+    printf("Resultado da soma:\n");
+    imprimirMatriz(resultado, n);
+
+    // Desalocar a memória alocada
+    desalocarMatriz(A, n);
+    desalocarMatriz(B, n);
+    desalocarMatriz(resultado, n);
+
+    return 0;
+}
+
+9-
+#include <stdio.h>
+#include <stdlib.h>
+
+// Função para alocar dinamicamente uma matriz l x c
+int **alocarMatriz(int l, int c)
+{
+    int **matriz = (int **)malloc(l * sizeof(int *));
+
+    if (matriz == NULL)
+    {
+        printf("Erro na alocação de memória.\n");
+        exit(EXIT_FAILURE);
+    }
+
+    for (int i = 0; i < l; ++i)
+    {
+        matriz[i] = (int *)malloc(c * sizeof(int));
+
+        if (matriz[i] == NULL)
+        {
+            printf("Erro na alocação de memória.\n");
+            exit(EXIT_FAILURE);
+        }
+    }
+
+    return matriz;
+}
+
+// Função para desalocar dinamicamente uma matriz l x c
+void desalocarMatriz(int **matriz, int l)
+{
+    for (int i = 0; i < l; ++i)
+    {
+        free(matriz[i]);
+    }
+    free(matriz);
+}
+
+// Função para imprimir uma matriz l x c
+void imprimirMatriz(int **matriz, int l, int c)
+{
+    for (int i = 0; i < l; ++i)
+    {
+        for (int j = 0; j < c; ++j)
+        {
+            printf("%d ", matriz[i][j]);
+        }
+        printf("\n");
+    }
+}
+
+// Função para realizar a multiplicação de duas matrizes l1 x c1 e l2 x c2
+int **multiplicaMatriz(int **A, int l1, int c1, int **B, int l2, int c2)
+{
+    if (c1 != l2)
+    {
+        printf("As matrizes nao podem ser multiplicadas. Número de colunas de A não é igual ao número de linhas de B.\n");
+        exit(EXIT_FAILURE);
+    }
+
+    int **resultado = alocarMatriz(l1, c2);
+
+    for (int i = 0; i < l1; ++i)
+    {
+        for (int j = 0; j < c2; ++j)
+        {
+            resultado[i][j] = 0;
+            for (int k = 0; k < c1; ++k)
+            {
+                resultado[i][j] += A[i][k] * B[k][j];
+            }
+        }
+    }
+
+    return resultado;
+}
+
+int main()
+{
+    int n;
+
+    // Obter o tamanho das matrizes
+    printf("Informe o tamanho das matrizes (n): ");
+    scanf("%d", &n);
+
+    // Alocar dinamicamente as matrizes A e B
+    int **A = alocarMatriz(n, n);
+    int **B = alocarMatriz(n, n);
+
+    // Inicializar as matrizes A e B
+    printf("Informe os elementos da matriz A:\n");
+    for (int i = 0; i < n; ++i)
+    {
+        for (int j = 0; j < n; ++j)
+        {
+            printf("A[%d][%d]: ", i, j);
+            scanf("%d", &A[i][j]);
+        }
+    }
+
+    printf("Informe os elementos da matriz B:\n");
+    for (int i = 0; i < n; ++i)
+    {
+        for (int j = 0; j < n; ++j)
+        {
+            printf("B[%d][%d]: ", i, j);
+            scanf("%d", &B[i][j]);
+        }
+    }
+
+    // Chamar a função para realizar a multiplicação das matrizes
+    int **resultado = multiplicaMatriz(A, n, n, B, n, n);
+
+    // Imprimir as matrizes e o resultado
+    printf("Matriz A:\n");
+    imprimirMatriz(A, n, n);
+
+    printf("Matriz B:\n");
+    imprimirMatriz(B, n, n);
+
+    printf("Resultado da multiplicação:\n");
+    imprimirMatriz(resultado, n, n);
+
+    // Desalocar a memória alocada
+    desalocarMatriz(A, n);
+    desalocarMatriz(B, n);
+    desalocarMatriz(resultado, n);
+
+    return 0;
+}
+
+10- O programa anterior será encerrado (segmentation fault) se for usado
+um valor grande o suficiente para n. Isto se deve ao fato de que o Sistema Operacional (SO) limita o que pode ser alocado na Pilha durante a execução de uma função. Este limite não existe para o Heap (com exceção do limite de
+memória do computador). Utilizando alocação dinâmica não temos o problema de erro do programa anterior.
+
+# include <stdio.h>
+# include <stdlib.h>
+
+int main(){
+int n, i;
+printf("Digite o tamanho do vetor:");
+scanf("%d", &n);
+int *v = (int*) malloc(n*sizeof(int));
+
+for(i=0; i<n; i++) v[i] = i;
+for(i=0; i<n; i++) printf("%d\n", v[i]);
+
+free(v);
+
+return 0;
+}

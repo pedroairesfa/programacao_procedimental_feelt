@@ -1,0 +1,496 @@
+1-
+#include <stdio.h>
+#include <string.h>
+#define MAX_STR 81
+
+int main(void)
+{
+    char texto1[MAX_STR], texto2[MAX_STR];
+
+    printf("Entre com a primeira string: ");
+    fgets(texto1, MAX_STR-1, stdin); // pegando a str, com: nome,maximo,entrada
+
+    printf("Entre com a segunda string: ");
+    fgets(texto2, MAX_STR-1, stdin); // pegando a str, com: nome,maximo,entrada
+
+    int result = strcmp(texto1, texto2);
+    if (result == 0)
+    {
+        printf("Iguais\n");
+    }
+    else if (result < 0)
+    {
+        printf("String 1 vem antes lexograficamente\n");
+    }
+    else if (result > 0)
+    {
+        printf("String 1 vem depois lexograficamente\n");
+    }
+
+    return 0;
+}
+
+2-
+#include <stdio.h>
+#include <string.h>
+#define MAX_STR 81 //80 letras + caracter nulo
+
+int main(void)
+{
+    char textoinicial[MAX_STR], textofinal[MAX_STR];
+    int tamanhofinal = 0, espacos = 0;
+
+    printf("Digite um texto de ate 80 caracteres:\n");
+    fgets(textoinicial, MAX_STR-1, stdin);
+
+    for (int i = 0; i < MAX_STR; i++)
+    {
+        if (textoinicial[i] != ' ') //se o textoincial em i nao for espaco, adiciona esse caracter no textofinal, anda um com o percorredor do textofinal, diz que nao estamos em uma fileira de espacos
+        {
+            textofinal[tamanhofinal] = textoinicial[i];
+            tamanhofinal++;
+            espacos = 0;
+        }
+        else //se o textoinicial em i for um espaco e se nao estivermos em uma fileira de espacos, o textofinal recebe esse primeiro espaco, aumenta o percorredor do texto final e declara que inciou-se uma fileira de espacos
+        {
+            if(espacos == 0) 
+            {
+                textofinal[tamanhofinal] = textoinicial[i];
+                tamanhofinal++;
+                espacos = 1;
+            }
+        }
+    }
+    textofinal[tamanhofinal] = '\0'; //adicionando o caracter nulo
+
+    printf("Texto final:\n%s\n", textofinal);
+
+    return 0;
+}
+
+3-
+#include <stdio.h>
+#include <string.h>
+#define MAX_STR 81
+
+int main()
+{
+
+    char str1[MAX_STR], str2[MAX_STR], str3[MAX_STR];
+
+    printf("Digite a primeira string:\n");
+    fgets(str1, MAX_STR-1, stdin);
+
+    printf("Digite a segunda string:\n");
+    fgets(str2, MAX_STR-1, stdin);
+
+    printf("Digite a terceira string:\n");
+    fgets(str3, MAX_STR-1, stdin);
+
+    char aux[MAX_STR];
+
+    if (strcmp(str1, str2) > 0) // se str1 for maior que str2, str1 vai virar str2 e str2 vira str1
+    {
+        strcpy(aux, str1);  // aux recebe str1
+        strcpy(str1, str2); // str1 recebe str2
+        strcpy(str2, aux);  // str2 recebe aux(str1)
+    }
+
+    if (strcmp(str2, str3) > 0) // se str2 for maior que str3, str2 = str3 e str3 = str2
+    {
+        strcpy(aux, str2);
+        strcpy(str2, str3);
+        strcpy(str3, aux);
+    }
+
+    if (strcmp(str1, str2) > 0)
+    {
+        strcpy(aux, str1);
+        strcpy(str1, str2);
+        strcpy(str2, aux);
+    }
+
+    char resultado[3 * MAX_STR], espaco[2];
+    espaco[0] = ' ';  // aspas simples indicam caracter
+    espaco[1] = '\0'; // fecha a string
+
+    strcpy(resultado, str1);
+    strcat(resultado, espaco);
+    strcat(resultado, str2);
+    strcat(resultado, espaco);
+    strcat(resultado, str3);
+
+    printf("As strings concatenadas em ordem alfabetica sao:\n%s", resultado);
+
+    return 0;
+}
+
+4-
+#include <stdio.h>
+#include <string.h>
+#define MAX_STR 81
+
+int main()
+{
+    char texto[MAX_STR];
+
+    printf("Digite o texto:\n");
+    fgets(texto, MAX_STR-1, stdin);
+
+    for (int i = 0; i < MAX_STR; i++)
+    {
+        if (texto[i] >= 'A' && texto[i] <= 'Z')
+        {
+            texto[i] = texto[i] + ('a' - 'A');
+        }
+    }
+
+    printf("Texto todo em minusculas:\n%s", texto);
+
+    return 0;
+
+}
+
+5-
+#include <stdio.h>
+#include <string.h>
+#define MAX_LEN 81
+#define ALFBET 26
+
+int main()
+{
+    char palavra1[MAX_LEN], palavra2[MAX_LEN];
+    int count1[ALFBET] = {0}; // vetor com o tamanho do alfabeto, cada index representa uma letra de a z
+    int count2[ALFBET] = {0}; // mesmo vetor
+
+    printf("Digite a primeira string: ");
+    fgets(palavra1, MAX_LEN-1, stdin);
+
+    printf("Digite a segunda string: ");
+    fgets(palavra2, MAX_LEN-1, stdin);
+
+    // verifica se os vetores tem mesmo tamanho
+    if (strlen(palavra1) != strlen(palavra2))
+    {
+        printf("As strings NAO sao anagramas, pois o tamaho difere\n");
+        return 0;
+    }
+
+    // contando a frequencia das letras
+    for (int i = 0; palavra1[i]; i++) //percorre a string ate o caracter nulo
+    {
+        if (palavra1[i] >= 'a' && palavra1[i] <= 'z')
+        {
+            int index = palavra1[i] - 'a'; // a letra - o valor de 'a' leva a um número de 0 a 26
+            count1[index]++;
+        }
+        else if (palavra1[i] >= 'A' && palavra1[i] <= 'Z')
+        {
+            int index = palavra1[i] - 'A'; // mesma coisa com as maiusculas
+            count1[index]++;
+        }
+    }
+
+    for (int i = 0; palavra2[i]; i++)
+    {
+        if (palavra2[i] >= 'a' && palavra2[i] <= 'z')
+        {
+            int index = palavra2[i] - 'a';
+            count2[index]++;
+        }
+        else if (palavra2[i] >= 'A' && palavra2[i] <= 'Z')
+        {
+            int index = palavra2[i] - 'A';
+            count2[index]++;
+        }
+    }
+
+    int diferenca = 0;
+
+    for (int i = 0; i < ALFBET; i++)
+    {
+        if (count1[i] != count2[i]) // se alguma freq de letra for diferente
+        {
+            diferenca = 1; // encontrada uma diferenca
+            break;
+        }
+    }
+
+    if (diferenca)
+    {
+        printf("As strings nao sao anagramas.\n");
+    }
+    else
+    {
+        printf("As strings sao anagramas.\n");
+    }
+
+    return 0;
+}
+
+6-
+#include <stdio.h>
+#include <string.h>
+
+#define MAX_LEN 100
+
+int main()
+{
+    char str1[MAX_LEN], str2[MAX_LEN], resultado[MAX_LEN];
+
+    printf("Digite a primeira string: ");
+    fgets(str1, MAX_LEN-1, stdin);
+
+    printf("Digite a segunda string: ");
+    fgets(str2, MAX_LEN-1, stdin);
+
+    int tamanhostr1 = strlen(str1);
+    int tamanhostr2 = strlen(str2);
+    int k = 0; // indice para o resultadoado
+
+    // Inicializa o resultadoado como uma string vazia
+    resultado[0] = '\0';
+
+    for (int i = 0; i < tamanhostr2; i++)
+    {
+        int repetido = 0; // indica se o caractere str2[i] foi encontrado em str1
+
+        for (int j = 0; j < tamanhostr1; j++)
+        {
+            if (str1[j] == str2[i])
+            {
+                repetido = 1;
+                break;
+            }
+        }
+
+        if (!repetido) // se o caracter de str2 não foi encontrado em str1, copie-o para o resultado
+        {
+            resultado[k] = str2[i];
+            k++;
+        }
+    }
+
+    resultado[k] = '\0'; // adiciona o caractere nulo para fechar a string resultado
+
+    printf("A segunda string apos a remocao dos caracteres da primeira string:\n%s\n", resultado);
+
+    return 0;
+}
+
+7-
+#include <stdio.h>
+#include <string.h>
+
+#define MAX_LEN 100
+
+int main()
+{
+    char maior[MAX_LEN], menor[MAX_LEN];
+
+    printf("Digite a string maior: ");
+    fgets(maior, MAX_LEN-1, stdin);
+    maior[strcspn(maior, "\n")] = '\0';
+
+    printf("Digite a string menor: ");
+    fgets(menor, MAX_LEN-1, stdin);
+    menor[strcspn(menor, "\n")] = '\0';
+
+    int tammaior = strlen(maior);
+    int tammenor = strlen(menor);
+
+    if (tammenor == 0)
+    {
+        printf("A string menor nao pode ser vazia.\n");
+        return 1;
+    }
+
+    if (tammenor > tammaior)
+    {
+        printf("nao ha como encontrar uma string em outra menor que ela");
+        return 1;
+    }
+
+    printf("Posicoes onde a string menor ocorre na maior:\n");
+
+    int ocorrencia = 0; // indica onde a menor ocorre na maior
+
+    for (int i = 0; i <= tammaior - tammenor; i++) //tammaior - tammenor para nao ultrapassar o limite da string
+    {
+        int j = 0;
+
+        for (j = 0; j < tammenor; j++)
+        {
+            if (maior[i + j] != menor[j]) //o i anda lentamente e j rapidamente, se maior em i+j difere de menor em j o for é quebrado
+            {
+                break; 
+            }
+        }
+
+        if (j == tammenor)// se j ja percorreu o tammenor sem interrupcao, quer dizer que p foi encontrada e comeca em i
+        {
+            printf("%d ", i); //posicao onde a menor comeca na maior
+            ocorrencia = 1;
+        }
+    }
+
+    if (!ocorrencia)
+    {
+        printf("a string menor nao foi encontrada na string maior.\n");
+    }
+
+    printf("\n");
+
+    return 0;
+}
+
+8-
+#include <stdio.h>
+#include <string.h>
+
+int main() {
+    char teste[100], original[100];
+
+    printf("Digite a primeira string: ");
+    scanf("%s", teste);
+
+    printf("Digite a segunda string: ");
+    scanf("%s", original);
+
+    int lenteste = strlen(teste);
+    int lenoriginal = strlen(original);
+
+    int i = 0; // indice para teste
+    int j = 0; // indice para original
+
+    while (i < lenteste && j < lenoriginal) {
+        if (teste[i] == original[j]) {
+            i++;
+        }
+        j++;
+    }
+
+    if (i == lenteste) {
+        printf("a primeira e uma subsequencia da segunda.\n");
+    } else {
+        printf("a primeira nao e uma subsequencia da segunda.\n");
+    }
+
+    return 0;
+}
+
+9a-
+#include <stdio.h>
+#include <string.h>
+
+#define MAX_LEN 81
+
+int main() {
+    char original[MAX_LEN];
+    char inversa[MAX_LEN];
+
+    printf("Digite uma string de ate 80 caracteres: ");
+    fgets(original, MAX_LEN-1, stdin);
+
+    int lenoriginal = strlen(original);
+    int j = 0;
+
+    for (int i = lenoriginal - 1; i >= 0; i--) {
+        inversa[j] = original[i];
+        j++;
+    }
+
+    inversa[j] = '\0'; // adiciona o caracter nulo no final da string inversa
+
+    printf("String original:\n%s", original);
+    printf("String inversa:\n%s", inversa);
+
+    return 0;
+}
+
+9b-
+#include <stdio.h>
+#include <string.h>
+
+#define MAX_LEN 81
+
+int main()
+{
+    char original[MAX_LEN];
+
+    printf("Digite uma string de ate 80 caracteres: ");
+    fgets(original, MAX_LEN - 1, stdin);
+
+    int lenoriginal = strlen(original);
+
+    for (int i = 0; i < lenoriginal / 2; i++)
+    {
+        char aux = original[i]; //recebe a primeira metade
+        original[i] = original[lenoriginal - i - 1]; //a primeira metade da string original recebe seu oposto (primeiro caracter recebe o ultimo, segundo recebe o penultimo...)
+        original[lenoriginal - i - 1] = aux; //a segunda metade recebe o aux (ultimo recebe o primeiro, penultimo recebe o segundo...)
+    }
+
+    printf("String invertida: %s\n", original);
+
+    return 0;
+}
+
+10-
+#include <stdio.h>
+#include <string.h>
+
+#define MAX_LEN 81
+
+int main() {
+
+    char original[MAX_LEN];
+    char inversa[MAX_LEN];
+    char semEspacos1[MAX_LEN];
+    char semEspacos2[MAX_LEN];
+
+    printf("Digite uma string de ate 80 caracteres: ");
+    fgets(original, MAX_LEN-1, stdin);
+    original[strcspn(original, "\n")] = '\0';  // Remove o '\n' da string
+
+    int lenoriginal = strlen(original);
+    int j = 0;
+
+    for (int i = 0; i < lenoriginal; i++) {
+        if (original[i] != ' ') {
+            semEspacos1[j++] = original[i];
+        }
+    }
+    
+    semEspacos1[j] = '\0';
+
+    int k = 0;
+
+    for (int i = lenoriginal - 1; i >= 0; i--) {
+        inversa[k] = original[i];
+        k++;
+    }
+
+    inversa[k] = '\0'; // adiciona o caractere nulo no final da string inversa
+
+    int w = 0;
+
+    for (int i = 0; i < lenoriginal; i++) {
+        if (inversa[i] != ' ') {
+            semEspacos2[w++] = inversa[i];
+        }
+    }
+    
+    semEspacos2[w] = '\0';
+
+    if (strcmp(semEspacos2, semEspacos1) == 0) // Usar strcmp() para comparar strings
+    {
+        printf("Sao palindromos\n");
+    }
+    else
+    {
+        printf("Nao sao palindromos\n");
+    }
+
+    return 0;
+}
+

@@ -1,0 +1,292 @@
+1-
+Cada variável definida em uma struct tem um espaço apropriado na memória (se dois ints são declarados, o struct terá tamanho 8), já em union, o espaço reservado na memória é apenas do maior tipo declarado em seu interior (se dois ints são declarados, o union terá tamanho 4). Em um struct, podemos dar valores para cada variável (de diferentes tipos) determinada em seu interior, já em union os valores são sobrepostos.
+
+2-
+#include <stdio.h>
+#include <stdlib.h>
+
+#define quantidade 2 // quantidade de datas a serem comparadas, no caso 2
+
+typedef struct
+{
+    int dia, mes, ano;
+} tipo_data; // tipo data definido como uma struct de tres dados inteiros
+
+tipo_data LeData(int numeroatual)
+{
+    tipo_data aux; // uma struct auxiliar terá seus dados de dia, mes e ano preenchidos e ela será retornada
+
+    printf("Digite o dia da data %d: ", numeroatual); // numero atual só serve para indicar qual data estamos preenchendo e facilitar a visualização
+    scanf("%d", &aux.dia);
+    printf("Digite o mes da data %d: ", numeroatual);
+    scanf("%d", &aux.mes);
+    printf("Digite o ano da data %d: ", numeroatual);
+    scanf("%d", &aux.ano);
+
+    return aux;
+}
+
+int contadias(tipo_data data1, tipo_data data2)
+{
+    int diasemanos = abs(data1.ano - data2.ano) * 360; // considerando que cada ano tem 360 dias por considerar cada mes com 30 dias
+    
+    int diasemmeses = abs(data1.mes - data2.mes) * 30;
+    
+    int diasemdias;
+    if (data1.mes > data2.mes) // lógica para a diferença de dias no qual o primeiro mês é maior que o segundo
+    {
+        diasemdias = data1.dia - data2.dia + 30;
+    }
+    if (data1.mes < data2.mes)
+    {
+        diasemdias = abs(data1.dia - data2.dia - 30);
+    }
+    if (data1.mes == data2.mes)
+    {
+        diasemdias = abs(data1.dia - data2.dia);
+    }
+
+    int resposta = diasemanos + diasemmeses + diasemdias;
+
+    return resposta;
+}
+
+int main(void) // main
+{
+    int resposta;
+
+    tipo_data DMA[quantidade]; // struct já definida, a variavel DMA é desse tipo
+
+    for (int i = 0; i < quantidade; i++) // preenche o número criado de DMA com a função Le Data
+    {
+        DMA[i] = LeData(i + 1); // recebe uma struct retornada dessa função
+    }
+
+    resposta = contadias(DMA[0], DMA[1]); // resposta recebe a função conta dias com as duas structs como parametro
+    printf("%d dias\n", resposta);
+
+    return 0;
+}
+
+3-
+o programa printa, em ordem, o nome e a nota (em float, sem formatação de digitos) presentes na struct 'a' (Helen, 8.6) e 'b' (Dilbert, 8.2).
+
+4-
+# include <stdio.h>
+# include <string.h>
+#define num_empregados 2
+
+typedef struct {
+char nome[20], sobrenome[40];
+int dia_nasc, mes_nasc, ano_nasc, dia_adms, mes_adms, ano_adms;
+long long int CPF;
+float salario;
+
+} tipo_registro;
+
+tipo_registro preenche_dados(int i)
+{
+    tipo_registro aux;
+
+    printf("Digite o nome do empregado %d\n", i);
+    scanf("%19s", aux.nome);
+    printf("Digite o sobrenome do empregado %d\n", i);
+    scanf("%39s", aux.sobrenome);
+    printf("Digite o CPF  (apenas numeros) do empregado %d\n", i);
+    scanf("%12lld", &aux.CPF);
+    printf("Digite a data de nascimento no formato dd/mm/aaaa:\n");
+    scanf("%2d/%2d/%4d", &aux.dia_nasc, &aux.mes_nasc, &aux.ano_nasc);
+    printf("Digite a data de admissão na empresa no formato dd/mm/aaaa:\n");
+    scanf("%2d/%2d/%4d", &aux.dia_adms, &aux.mes_adms, &aux.ano_adms);
+    printf("Digite o salario:\n");
+    scanf("%f", &aux.salario);
+
+    return aux;
+}
+
+int main(){
+
+tipo_registro empregados[num_empregados];
+long long int CPFdesejado;
+
+for (int i = 0; i < num_empregados; i++)
+{
+    empregados[i] = preenche_dados(i);
+}
+printf("digite o CPF (apenas numeros) a ser buscado:\n");
+scanf("%lld", &CPFdesejado);
+
+for (int i = 0; i < num_empregados; i++)
+{
+    if(CPFdesejado == empregados[i].CPF)
+    {
+        printf("empregado numero %d", i);
+    }
+}
+
+return 0;
+}
+
+5-
+#include <stdio.h>
+typedef struct
+{
+    int horas;
+    int minutos;
+} tipo_hm;
+
+tipo_hm converte_m_hm(int entrada_minutos)
+{
+    tipo_hm valor_convertido;
+
+    valor_convertido.horas = entrada_minutos / 60;
+    valor_convertido.minutos = entrada_minutos % 60;
+
+    return valor_convertido;
+}
+
+int main()
+{
+
+    int entrada_m;
+    tipo_hm saida_hm;
+
+    printf("Entre com os minutos a serem convertidos em horas e minutos: ");
+    scanf("%d", &entrada_m);
+
+    saida_hm = converte_m_hm(entrada_m);
+
+    printf("%d equivalem a %d horas e %d minutos", entrada_m, saida_hm.horas, saida_hm.minutos);
+
+    return 0;
+}
+
+6-
+#include <stdio.h>
+#include <string.h>
+
+#define quantidade_alunos 2
+
+typedef struct
+{
+    char nome[80];
+    float nota;
+} tipo_aluno;
+
+tipo_aluno leAluno()
+{
+    tipo_aluno aux;
+
+    printf("Digite o Nome:\n");
+    fgets(aux.nome, 79, stdin);
+
+    aux.nome[strcspn(aux.nome, "\n")] = '\0'; // Remove o caractere de nova linha
+
+    printf("Digite a Nota:\n");
+    scanf("%f", &aux.nota);
+
+    getchar();
+
+    return aux;
+}
+
+int busca_maior_nota(tipo_aluno vetor_alunos[], int tamanho)
+{
+    float maiorNota = vetor_alunos[0].nota;
+    int indiceMaiorNota = 0;
+
+    for (int i = 0; i < tamanho; i++)
+    {
+        if (vetor_alunos[i].nota > maiorNota)
+        {
+            maiorNota = vetor_alunos[i].nota;
+            indiceMaiorNota = i;
+        }
+    }
+    return indiceMaiorNota;
+}
+
+int main()
+{
+    int indice_aluno_maior_nota;
+    tipo_aluno turma[quantidade_alunos];
+
+    for (int i = 0; i < quantidade_alunos; i++)
+    {
+        turma[i] = leAluno();
+    }
+
+    indice_aluno_maior_nota = busca_maior_nota(turma, quantidade_alunos);
+    printf("nome do aluno de maior nota: %s; nota: %0.2f.", turma[indice_aluno_maior_nota].nome, turma[indice_aluno_maior_nota].nota);
+
+    return 0;
+}
+
+7-
+#include <stdio.h>
+
+union int_or_float
+{
+    int i;
+    float f;
+};
+
+int main()
+{
+    int n;
+    float produtoFloats = 1.0; // Alterado para double para melhor precisão
+    int somaInteiros = 0, passagemProduto = 0;
+
+    printf("Digite o tamanho da sequencia (n): ");
+    scanf("%d", &n);
+
+    union int_or_float numbers[n];
+
+    // Limpar o buffer de entrada
+    while ((getchar()) != '\n');
+
+    // Ler a sequência de números e verificar o tipo
+    for (int i = 0; i < n; ++i)
+    {
+        printf("Digite o numero %d: ", i + 1);
+
+        // Tentar ler como inteiro
+        if (scanf("%d", &numbers[i].i) == 0)
+        {
+            // Se não for um inteiro válido, assumir que é um float
+            if (scanf("%lf", &numbers[i].f) != 1)
+            {
+                printf("\nErro: Entrada invalida. Tente novamente.\n");
+                return 1; // Encerrar o programa com código de erro
+            }
+            passagemProduto = 1;
+            produtoFloats *= numbers[i].f;
+        }
+        else
+        {
+            somaInteiros += numbers[i].i;
+        }
+
+        // Limpar entrada após a leitura do número
+        while ((getchar()) != '\n');
+    }
+
+
+    printf("A soma dos inteiros : %d\n", somaInteiros);
+    if (passagemProduto == 0)
+    {
+        printf("Nao houve produto de floats\n");
+    }
+    printf("O produto dos floats : %lf\n", produtoFloats);
+
+    return 0;
+}
+
+8-
+Uma enumeração (enum) é um tipo de dado que é usado para atribuir nomes a conjuntos de valores inteiros constantes, que, por defalut, estão em ordem crescente inciada em zero, o que pode ser alterado pela necessidade do programador.
+
+9-
+O programa printa a "cor verde" pois o valor atribuído foi 2.
+
+10-
+O programa printa "12 bytes" que é o valor de bytes da strutura que contém 2 inteiros (2 * 4 = 8 bytes) e um character (8 + 4 = 12 bytes).
